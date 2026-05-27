@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    {% if enrollment %}
+        <p>Enrolled COurse:{{enrollment.course.name}}</p>
+
+        {% for e in enrollments %}
+            <p>{{e.course.name}}</p>
+        {% endfor %}
+
+    {% else %}
+        <p>No course enrolled</p>
+    {% endif %}
+</body>
+</html>

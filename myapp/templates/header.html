@@ -1,0 +1,31 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <header class="head">
+        <div class="scope">
+            <img src="{% static 'images/scopeindia-logo.webp' %}">
+        </div>
+        <div class="right-section">
+            <img class="rating" src="{% static 'images/google-rating-scope-india.webp' %}">
+        
+            <nav class="navbar">
+                <a href="{% url 'home' %}" class="current">HERO</a>
+                <a href="{% url 'register' %}" class="register">REGISTRATION</a>
+                <a href="{% url 'placement' %}">PLACEMENTS</a>
+                <a href="{% url 'about' %}">ABOUT US</a>
+                <a href="{% url 'faq' %}">FAQ</a>
+                <a href="{% url 'review' %}">REVIEWS</a>
+                <a href="{% url 'contact' %}">CONTACT US</a>
+                
+
+            </nav>
+        </div>
+    </header>
+</body>
+</html>

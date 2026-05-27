@@ -1,0 +1,469 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        img{
+            margin: 20px;
+        }
+        .sidebar{
+            background-color:lightgray;
+            height:120vh;
+            padding:20px;
+        }
+        .sidebar a{
+            display: block;
+            margin-bottom: 10px;
+            text-decoration: none;
+            color: black;
+        }
+        #passwordSection,#editSection{
+            background-color: lightpink;
+            padding: 20px;
+            text-align: center;
+        }
+        #viewSection{
+            background-color: lightpink;
+            padding: 20px;
+        }
+        input{
+            border: 2px solid black;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        .error {
+            color: red;
+            font-weight: bold;
+        }
+
+        .success {
+            color: green;
+            font-weight: bold;
+        }
+
+        label{
+            font-weight: bold;
+            display: inline-block;
+            width: 200px;
+        }
+
+        #editSection label{
+            width:250px;
+            margin-bottom: 10px;
+        }
+
+        #editSection input[type="radio"]{
+            width: auto;
+            margin-left: 5px;
+        }
+        .form-row{
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .form-row label{
+            width: 200px;
+            font-weight: bold;
+        }
+        
+    </style>
+</head>
+<body>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p class="{{message.tags}}">{{message}}</p>
+        {% endfor %}
+    {% endif %}
+
+    <nav class="navbar navbar-dark bg-dark px-3">
+        <span class="navbar-brand">Dashboard</span>
+
+        <div class="dropdown ms-auto d-flex align-items-center" gap-2>
+
+            {% if user_data.profile_pic %}
+                <img src="{{ user_data.profile_pic.url }}" class="rounded-circle" width="80" height="80">
+            {% else %}
+                <img src="{% static 'images/download.jpeg' %}" class="rounded-circle" width="80" height="80">
+            {% endif %}
+            <div class="dropdown">
+                <button class="btn btn-sm btn-light dropdown-toggle" type="button" data-bs-toggle="dropdown"></button>
+
+                <ul class="dropdown-menu dropdown-menu-end text-center">
+                    <li class="px-3 py-2">
+                        <strong>{{ user_data.name }}</strong>
+                    </li>
+
+                    <li><hr class="dropdown-divider"></li>
+
+                    <li>
+                        <a class="dropdown-item text-danger" href="{% url 'logout' %}">Logout</a>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+    </nav>
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-3 sidebar">
+                    <a href="#" onclick="showSection('profile')">Profile</a>
+                    <div class="sub-menu">
+                        <a href="#" onclick="showView()">View</a>
+                        <a href="#" onclick="showEdit()">Edit</a>
+                    </div>
+                    <hr>
+                    <a href="#" onclick="showPassword();return false;">Change Password</a>
+                    <hr>
+                    <a href="#" onclick="showCourses()">Courses</a>
+                    <hr>
+                </div>
+
+                <div class="col-md-9">
+                    <div id="content">
+                        <div id="viewSection">
+                            <h2 style="text-align: center; font-weight: bold;">Profile Details</h2>
+                            <p><strong>Name:</strong>{{user_data.name}}</p>
+                            <p><strong>Date of Birth:</strong>{{user_data.dob}}</p>
+                            <p><strong>Gender:</strong>{{user_data.gender}}</p>
+                            <p><strong>Education Qualification:</strong>{{user_data.education}}</p>
+                            <p><strong>Email:</strong>{{user_data.email}}</p>
+                            <!-- <p><strong>Password:</strong>{{user_data.password}}</p>  -->
+                            <p><strong>Mobile:</strong>{{user_data.mobile}}</p>
+                            <hr>
+
+                            <p><strong>Enrolled Courses:</strong></p>
+                                <ul>
+                                    {% for enroll in enrollments %}
+                                        <li>{{enroll.course.name}}</li>
+                                    {% empty %}
+                                        <li>No courses enrolled</li>
+                                    {% endfor %}
+                                </ul>
+                            <p><strong>Training Mode:</strong>{{user_data.training}}</p>
+                            <p><strong>Location:</strong>{{user_data.location}}</p>
+                            <p><strong>Preferred Timings:</strong>{{user_data.timing}}</p>
+                            <hr>
+                            
+                            <p><strong>Address:</strong>{{user_data.address}}</p>
+                            <p><strong>Country:</strong>{{user_data.country}}</p>
+                            <p><strong>State:</strong>{{user_data.state}}</p>
+                            <p><strong>City:</strong>{{user_data.city}}</p>
+                            <p><strong>Pin/Zip Code:</strong>{{user_data.pincode}}</p>
+                        </div>
+
+                        <div id="editSection" style="display: none;">
+                            <h3>Edit Details</h3>
+                            <form method="POST" enctype="multipart/form-data" action="{% url 'edit_profile' %}">
+                                {% csrf_token %}
+
+                                <div class="form-row">
+                                    <label>Profile Picture:</label>
+                                    <input type="file" name="profile_pic"><br><br>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <label>Name:</label>
+                                    <input type="text" name="name" value="{{user_data.name}}"><br><br>
+                                </div>
+
+                                <div class="form-row">
+                                    <label>DOB:</label>
+                                    <input type="date" name="dob" value="{{user_data.dob|date:'Y-m-d'}}"><br><br>
+                                </div>
+
+                                <div class="form-row">
+                                    <label>Gender:</label>
+                                    
+                                    <div>
+                                        <input type="radio" name="reg_gender" value="Male" {% if user_data.gender == "Male" %}checked{% endif %}>Male
+                                        <input type="radio" name="reg_gender" value="Female" {% if user_data.gender == "Female" %}checked{% endif %}>Female
+                                        <input type="radio" name="reg_gender" value="Others" {% if user_data.gender == "Others" %}checked{% endif %}>Others<br><br>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <label>Education:</label>
+                                    <input type="text" name="reg_qualification" value="{{user_data.education}}"><br><br>
+                                </div>
+
+                                <div class="form-row">
+                                    <label>Email:</label>
+                                    <input type="email" name="email" value="{{user_data.email}}"><br><br>
+                                </div>
+
+                                <div class="form-row">
+                                    <label>Mobile</label>
+                                    <input type="number" name="mobile" value="{{user_data.mobile}}"><br><br>
+                                </div>
+                                <hr>
+
+                                <div class="form-row">
+                                    <label>Course:</label>
+                                    <select name="reg_course">
+                                        {% for course in courses %}
+                                            <option value="{{ course.id }}" 
+                                                {% if user_data.courses.id == course.id %}selected{% endif %}>
+                                                {{ course.name }}
+                                            </option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+
+                                <div class="form-row">
+                                    <label>Training Mode:</label>
+
+                                    <div>
+                                        <input type="radio" name="reg_training" value="Live Online" {% if user_data.training == "Live Online" %}checked{% endif %}>Live Online
+                                        <input type="radio" name="reg_training" value="Classroom" {% if user_data.training == "Classroom" %}checked{% endif %}>Classroom<br><br>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <label>Location:</label>
+
+                                    <div>
+                                        <input type="radio" name="reg_training_location" value="Technopark TVM" {% if user_data.location == "Technopark TVM" %}checked{% endif %}>Technopark TVM
+                                        <input type="radio" name="reg_training_location" value="Thampanoor TVM" {% if user_data.location == "Thampanoor TVM" %}checked{% endif %}>Thampanoor TVM
+                                        <input type="radio" name="reg_training_location" value="Kochi" {% if user_data.location == "Kochi" %}checked{% endif %}>Kochi
+                                        <input type="radio" name="reg_training_location" value="Nagercoil" {% if user_data.location == "Nagercoil" %}checked{% endif %}>Nagercoil
+                                        <input type="radio" name="reg_training_location" value="Online" {% if user_data.location == "Online" %}checked{% endif %}>Online<br><br>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <label>Preferred Training Timings:</label>
+                                    <div>
+                                        <label>
+                                            <input type="checkbox" name="reg_preferred_timings" value="Between 8am - 10am" {% if "Between 8am - 10am" in user_data.timing %} checked {% endif %}>Between 8am - 10am
+                                        </label><br>
+                                        <label>
+                                            <input type="checkbox" name="reg_preferred_timings" value="Between 9am - 1pm" {% if "Between 9am - 1pm" in user_data.timing %} checked {% endif %}>Between 9am - 1pm
+                                        </label><br>
+                                        <label>
+                                            <input type="checkbox" name="reg_preferred_timings" value="Between 1pm - 6pm" {% if "Between 1pm - 6pm" in user_data.timing %} checked  {% endif %}>Between 1pm - 6pm
+                                        </label><br>
+                                        <label>
+                                            <input type="checkbox" name="reg_preferred_timings" value="Between 6pm - 10pm" {% if "Between 6pm - 10pm" in user_data.timing %} checked {% endif %}>Between 6pm - 10pm
+                                        </label>
+                                    </div>
+                                </div>
+                                <hr>
+
+                                <div class="form-row">
+                                    <label>Address:</label>
+                                    <textarea name="reg_address">{{user_data.address}}</textarea>
+                                </div>
+
+                                <div class="form-row">
+                                    <label>Country:</label>
+                                    <select id="edit_country" name="reg_country">
+                                        <option value="India" {% if user_data.country == "India" %}selected{% endif %}>India</option>
+                                        <option value="USA" {% if user_data.country == "USA" %}selected{% endif %}>USA</option>
+                                        <option value="UAE" {% if user_data.country == "UAE" %}selected{% endif %}>UAE</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-row">
+                                    <label>State:</label>
+                                    <select id="edit_state" name="reg_state">
+                                        <option value="">Select State</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-row">
+                                    <label>City:</label>
+                                    <select id="edit_city" name="reg_city">
+                                        <option value="">Select City</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-row">
+                                    <label>Pincode:</label>
+                                    <input type="text" name="reg_zip" value="{{user_data.pincode}}">
+                                </div>
+
+                                <button type="submit" class="btn btn-success">Update</button>
+                            </form>
+                        </div>
+
+                        <div id="passwordSection" style="display: none;">
+                            <h3>Change Password</h3><br>
+
+                            <form method="POST" action="{% url 'change_password' %}">
+                                {% csrf_token %}
+                                <input type="password" name="old_password" placeholder="Old Password"><br><br>
+                                <input type="password" name="new_password" placeholder="New Password"><br><br>
+                                <input type="password" name="confirm_password" placeholder="Confirm Password"><br><br>
+
+                                <button type="submit" class="btn btn-success">Update Password</button>
+                            </form>
+                        </div>
+
+                        <div id="coursesSection" style="display: none;">
+                            <h3>Courses</h3>
+                            {% if courses %}
+                                {% for course in courses %}
+                                    <div class="card p-3 mb-2">
+                                        <h5>{{ course.name }}</h5>
+
+                                        <form method="POST" action="{% url 'enroll_course' course.id %}">
+                                            {% csrf_token %}
+                                            <button type="submit" class="btn btn-primary">Enroll</button>
+                                        </form>
+                                    </div>
+                                {% endfor %}
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <script>
+            function showEdit(){
+                document.getElementById("viewSection").style.display="none";
+                document.getElementById("editSection").style.display="block";
+                document.getElementById("passwordSection").style.display="none";
+                document.getElementById("coursesSection").style.display="none";
+
+                if(selectedCountry){
+                    loadStates(selectedCountry, selectedState);
+                }
+                
+                if(selectedCountry&&selectedState){
+                    loadCities(selectedCountry, selectedState, selectedCity);
+                }
+
+            }
+
+            function showPassword(){
+                document.getElementById("viewSection").style.display="none";
+                document.getElementById("editSection").style.display="none";
+                document.getElementById("passwordSection").style.display="block";
+                document.getElementById("coursesSection").style.display="none";
+            }
+
+            function showView(){
+                document.getElementById("viewSection").style.display="block";
+                document.getElementById("editSection").style.display="none";
+                document.getElementById("passwordSection").style.display="none";
+                document.getElementById("coursesSection").style.display="none";
+
+            }
+            function showCourses(){
+                document.getElementById("viewSection").style.display="none";
+                document.getElementById("editSection").style.display="none";
+                document.getElementById("passwordSection").style.display="none";
+                document.getElementById("coursesSection").style.display="block";
+            }
+
+            window.onload=function(){
+                showView();
+            }
+        </script>
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+        <script>
+
+            var data = {
+
+                India: {
+                    Kerala: ["Trivandrum", "Ernakulam", "Kozhikode"],
+                    "Tamil Nadu": ["Chennai", "Coimbatore", "Madurai"],
+                    Maharashtra: ["Mumbai", "Pune", "Nagpur"]
+                },
+
+                USA: {
+                    "New York": ["Rochester", "Yonkers", "Syracuse"],
+                    California: ["Los Angeles", "San Francisco", "San Jose"],
+                    Florida: ["Tampa", "Orlando", "Tallahassee"]
+                },
+
+                UAE: {
+                    Dubai: ["Dubai City", "Jebel Ali", "Hatta"],
+                    "Abu Dhabi": ["Abu Dhabi City", "Al Ain", "Ruwais"],
+                    Sharjah: ["Sharjah City", "Kalba", "Hamriyah"]
+                }
+            };
+
+            var selectedCountry = "{{ user_data.country }}";
+            var selectedState = "{{ user_data.state }}";
+            var selectedCity = "{{ user_data.city }}";
+
+            function loadStates(country, preSelected = "") {
+
+                $("#edit_state").html('<option value="">Select State</option>');
+                $("#edit_city").html('<option value="">Select City</option>');
+
+                if (data[country]) {
+
+                    $.each(data[country], function(state, cities){
+
+                        let selected = (state === preSelected) ? "selected" : "";
+
+                        $("#edit_state").append(
+                            `<option value="${state}" ${selected}>${state}</option>`
+                        );
+                    });
+                }
+            }
+
+            function loadCities(country, state, preSelected = "") {
+
+                $("#edit_city").html('<option value="">Select City</option>');
+
+                if (data[country] && data[country][state]) {
+
+                    $.each(data[country][state], function(i, city){
+
+                        let selected = (city === preSelected )? "selected" : "";
+
+                        $("#edit_city").append(
+                            `<option value="${city}" ${selected}>${city}</option>`
+                        );
+                    });
+                }
+            }
+
+            $(document).ready(function(){
+
+                // loadStates(selectedCountry, selectedState);
+
+                if(selectedCountry){
+                    loadStates(selectedCountry,selectedState);
+                }
+                if(selectedCountry&&selectedState){
+                    loadCities(selectedCountry, selectedState, selectedCity);
+                }
+
+                $("#edit_country").change(function(){
+
+                    let country = $(this).val();
+
+                    loadStates(country);
+
+                    // $("#edit_city").html('<option value="">Select City</option>');
+                });
+
+                $("#edit_state").change(function(){
+
+                    let country = $("#edit_country").val();
+                    let state = $(this).val();
+
+                    loadCities(country, state);
+                });
+
+            });
+
+        </script>
+</body>
+</html>

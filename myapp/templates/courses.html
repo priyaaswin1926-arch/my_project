@@ -1,0 +1,52 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .card{
+            border:1px solid #ccc;
+            padding: 10px;
+            margin: 10px;
+            cursor:pointer;
+        }
+
+        .card.active{
+            border:2px solid green;
+            background-color: #eaffea;
+        }
+    </style>
+</head>
+<body>
+    {% if courses %}
+        {% for course in courses %}
+            <div class="card" onclick="highlightCard(this)">
+                <h5>{{course.name}}</h5>
+                <form method="POST" action="{% url 'enroll_course' course.id %}">
+                    {% csrf_token %}
+                    <button type="submit" onclick="showMessage(event)">Enroll</button>
+                </form>
+            </div>
+        {% endfor %}
+    {% else %}
+            <p>No courses available</p>
+    {% endif %}
+    <script>
+        function showMessage(event){
+            event.stopPropagation();
+            alert("ENrolled successfully")
+        }
+
+        function highlightCard(card){
+            let cards=document.querySelectorAll(".card");
+
+            cards.forEach(function(c){
+                c.classList.remove("active");
+            });
+
+            card.classList.add("active");
+        }
+    </script>
+</body>
+</html> -->

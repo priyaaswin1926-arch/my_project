@@ -1,0 +1,86 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <style>
+        body{
+            font-size: 25px;
+            font-weight:500;
+            display: flex;
+            align-items: center; 
+            justify-content: center;
+            height: 1000px;
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            background:linear-gradient(45deg,turquoise,slateblue,purple);
+        }
+
+       form{
+        width: 600px;
+        text-align: center;
+        background-color: white;
+        /* padding-top: 100px; */
+        padding-bottom: 20px;
+        border-radius: 20px;
+        height: 700px;
+        box-shadow: black 2px 2px 10px;
+       }
+
+       .input-box{
+        padding: 25px;
+        margin: 20px 0;
+        border-radius: 10px;
+        background-color:lightblue;
+        border: none;
+        outline: none;
+        color: black;
+        width: 50%;
+       }
+
+       button{
+        background:linear-gradient(45deg,turquoise,slateblue,purple);
+        outline: none;
+        border: none;
+        color: white;
+        border-radius: 10px;
+        padding: 20px;
+        margin-top: 100px;
+        font-size:25px ;
+        font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;;
+       }
+       a{
+        font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+       }
+       label{
+        font-size: 25px;
+       }
+       .success{
+        color: green;
+       }
+       .error{
+        color: red;
+       }
+    </style>
+</head>
+<body>
+    <form method="POST" action="{% url 'login' %}">
+        {% csrf_token %}
+        <h2>Login</h2>
+        <label for="email">Email</label>
+        <input class="input-box"  type="email" id="email" name="email" required><br><br>
+        <label for="password">Password</label>
+        <input class="input-box" type="password" id="password" name="password" required><br><br>
+
+        {% if messages %}
+            {% for message in messages %}
+                <p class="{{message.tags}}">{{message}}</p>
+            {% endfor %}
+        {% endif %}
+
+        <button type="submit">Login</button><br><br>
+        <a href="{% url 'firstlogin' %}">First Time Login</a>
+    </form>
+</body>
+</html>

@@ -1,0 +1,248 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Registration{% endblock%}
+
+{% block content %}
+
+    <h1 class="career">Course Registration at SCOPE INDIA</h1>
+    <h2 class="topic">Center for Software, Networking, & Cloud Education</h2>
+    <h3 class="intro">One of India's best Training destinations for Software, Networking, DevOps and Cloud Computing courses with 18 years of Industrial experience. Over 1,000 students find their dream careers each year, and we have assisted more than 15,000 students so far. </h3>
+    <div class="line"></div>
+
+    <form method="POST" action="">
+        {% csrf_token %}
+        <section id="registration_head_container">
+            <div>
+                <label class="block_element" for="reg_full_name">Full Name (required)</label>
+                <input class="block_element" type="text" id="reg_full_name" name="reg_full_name" minlength="3" maxlength="40" required>
+            </div>
+            <div>
+                <label class="block_element" for="reg_dob">Date of Birth (required)</label>
+                <input class="block_element" type="date" id="reg_dob" name="reg_dob" placeholder="dd/mm/yyyy" required>
+            </div>
+            <div>
+                <label class="block_element">Gender (required)</label>
+                <label for="reg_gender1">
+                    <input type="radio" id="reg_gender1" name="reg_gender" value="Male" required>Male
+                </label>
+                <label for="reg_gender2">
+                    <input type="radio" id="reg_gender2" name="reg_gender" value="Female" required>Female
+                </label>
+                <label for="reg_gender3">
+                    <input type="radio" id="reg_gender3" name="reg_gender" value="Others" required>Others
+                </label>
+            </div>
+            <div>
+                <label class="block_element" for="reg_qualification">Educational Qualification</label>
+                <input class="block_element" type="text" id="reg_qualification" name="reg_qualification" minlength="2" maxlength="40">
+            </div>
+            <div>
+                <label class="block_element" for="reg_mobile">Mobile Number (required)</label>
+                <input class="block_element" type="tel" id="reg_mobile" name="reg_mobile" pattern="[0-9]{10}" required>
+            </div>
+            <div>
+                <label class="block_element" for="reg_email">Email (required)</label>
+                <input class="block_element" type="email" id="reg_email" name="reg_email" minlength="10" maxlength="50" required>
+            </div>
+            <div>
+                <label class="block_element" for="reg_guardian_name">Guardian's Name</label>
+                <input class="block_element" type="text" id="reg_guardian_name" name="reg_guardian_name" minlength="3" maxlength="40">
+            </div>
+            <div>
+                <label class="block_element" for="reg_guardian_occupation">Guardian's Occupation</label>
+                <input class="block_element" type="text" id="reg_guardian_occupation" name="reg_guardian_occupation" minlength="5" maxlength="40">
+            </div>
+            <div>
+                <label class="block_element" for="reg_guardian_mobile">Guardian's Mobile</label>
+                <input class="block_element" type="text" id="reg_guardian_mobile" name="reg_guardian_mobile" minlength="10" maxlength="15">
+            </div>
+            <div>
+                <label class="block_element" for="reg_course">Choose your course (required)</label>
+                <select id="reg_course" name="reg_course" title="Select preferred courses from the list" required>
+                    <option value="">Choose your course!</option>
+
+                    {% for course in courses %}
+                        <option value="{{course.id}}">{{course.name}}</option>
+                    {% empty %}
+                        <option value="{{course.id}}">{{course.name}}</option>
+                    {% endfor %}
+                    <!-- {% for category in categories %}
+                        <optgroup label="{{ category.name }}">
+                            {% for course in category.course_set.all %}
+                                <option value="{{ course.id }}">{{ course.name }}</option>
+                            {% empty %}
+                                <option disabled>No courses available</option>
+                            {% endfor %}
+                        </optgroup>
+                    {% endfor %} -->
+                </select>
+            </div>
+            <div>
+                <label class="block_element">Training Mode (required)</label>
+                <label for="reg_training_mode1">
+                    <input type="radio" id="reg_training_mode1" name="reg_training" value="Online" required>Live Online
+                </label>
+                <label for="reg_training_mode2">
+                    <input type="radio" id="reg_training_mode2" name="reg_training" value="Offline" required>Classroom
+                </label>
+            </div>
+            <div>
+                <label class="block_element">SCOPE INDIA Location (required)</label>
+                <label for="reg_training_location1">
+                    <input type="radio" id="reg_training_location1" name="reg_training_location" value="Technopark TVM" required>  
+                    Technopark TVM              
+                </label>
+                <label for="reg_training_location2">
+                    <input type="radio" id="reg_training_location2" name="reg_training_location" value="Thampanoor TVM" required>  
+                    Thampanoor TVM              
+                </label>
+                <label for="reg_training_location3">
+                    <input type="radio" id="reg_training_location3" name="reg_training_location" value="Kochi" required>  
+                    Kochi            
+                </label>
+                <label for="reg_training_location4">
+                    <input type="radio" id="reg_training_location4" name="reg_training_location" value="Nagercoil" required>  
+                    Nagercoil            
+                </label>
+                <label for="reg_training_location5">
+                    <input type="radio" id="reg_training_location5" name="reg_training_location" value="Online" required>  
+                    Online             
+                </label>
+            </div>
+            <div>
+                <label class="block_element" for="reg_preferred_timings">Preferred Training Timings(required)</label>
+                <label for="reg_preferred_timings1">
+                    <input type="checkbox" id="reg_preferred_timings1" name="reg_preferred_timings" value="Between 8am - 10am">
+                    Between 8am - 10am
+                </label>
+                <br>
+                <label for="reg_preferred_timings2">
+                    <input type="checkbox" id="reg_preferred_timings2" name="reg_preferred_timings" value="Between 9am - 1pm">
+                    Between 9am - 1pm
+                </label>
+                <br>
+                <label for="reg_preferred_timings3">
+                    <input type="checkbox" id="reg_preferred_timings3" name="reg_preferred_timings" value="Between 1pm - 6pm">
+                    Between 1pm - 6pm
+                </label>
+                <br>
+                <label for="reg_preferred_timings4">
+                    <input type="checkbox" id="reg_preferred_timings4" name="reg_preferred_timings" value="Between 6pm - 10pm">
+                    Between 6pm - 10pm
+                </label>
+            </div>
+            <div>
+                <label class="block_element" for="reg_address">Address</label>
+                <input class="block_element" type="text" id="reg_address" name="reg_address" minlength="8" maxlength="150">
+            </div>
+            <div>
+                <label class="block_element" for="reg_country">Country</label>
+                <select class="block_element" id="reg_country" name="reg_country">
+                    <option value="">Select Country</option>
+                    <option value="India">India</option>
+                    <option value="USA">USA</option>
+                    <option value="UAE">UAE</option>
+                </select>
+            </div>
+            <div>
+                <label class="block_element" for="reg_state">State</label>
+                <select class="block_element" id="reg_state" name="reg_state">
+                    <option value="">Select State</option>
+                    <!-- <option>Kerala</option>
+                    <option>Tamil Nadu</option>
+                    <option>Maharashtra</option>
+                    <option>New York</option>
+                    <option>California</option>
+                    <option>Florida</option>
+                    <option>Dubai</option>
+                    <option>Abu Dhabi</option>
+                    <option>Sharjah</option> -->
+                </select>
+            </div>
+            <div>
+                <label class="block_element" for="reg_city">City</label>
+                <select class="block_element" id="reg_city" name="reg_city">
+                    <option value="">Select City</option>
+                </select>
+            </div>
+            <div>
+                <label class="block_element" for="reg_zip">PIN/Zip Code</label>
+                <input class="block_element" type="text" id="reg_zip" name="reg_zip" minlength="3" maxlength="10">
+            </div>
+            <div class="submit_form">
+                {% if messages %}
+                    {% for message in messages %}
+                        <p class="{{message.tags}}">{{message}}</p>
+                    {% endfor %}
+                {% endif %}
+                
+                <button type="submit" id="call_back_visitor_click">Complete Registration >> </button>
+            </div>
+        </section>
+    </form>
+    <script>
+        $(document).ready(function(){
+
+        var data={
+            India:{
+                Kerala:["Trivandrum","Ernakulam","Kozhikode"],
+                "Tamil Nadu":["Chennai","Coimbatore","Madurai"],
+                Maharashtra:["Mumbai","Pune","Nagpur"]
+            },
+
+            USA:{
+                "New York":["Rochester","Yonkers","Syracuse"],
+                California:["Los Angeles","San Francisco","San Jose"],
+                Florida:["Tampa","Orlando","Tallahassee"]
+            },
+
+            UAE: {
+                Dubai: ["Dubai City","Jebel Ali","Hatta"],
+                "Abu Dhabi": ["Abu Dhabi City","Al Ain","Ruwais"],
+                Sharjah: ["Sharjah City","Kalba","Hamriyah"]
+            }
+        };
+
+        $("#reg_country").change(function(){
+
+            var country = $(this).val();
+
+            $("#reg_state").empty().append('<option value="">Select State</option>');
+            $("#reg_city").empty().append('<option value="">Select City</option>');
+
+            if(country in data){
+
+                $.each(data[country], function(state,cities){
+
+                    $("#reg_state").append('<option value="'+state+'">'+state+'</option>');
+
+                });
+
+            }
+
+        });
+
+        $("#reg_state").change(function(){
+
+            var country = $("#reg_country").val();
+            var state = $(this).val();
+
+            $("#reg_city").empty().append('<option value="">Select City</option>');
+
+            if (country && state && data[country] && data[country][state]) {
+
+                $.each(data[country][state], function(i, city){
+
+                    $("#reg_city").append('<option value="'+city+'">'+city+'</option>');
+
+                });
+
+            }
+
+        });
+
+        });
+    </script>
+
+{% endblock %}
